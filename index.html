@@ -158,6 +158,10 @@ input.num{width:100%;min-height:50px;border-radius:14px;border:0;background:var(
 .trow.h{font-size:12px;font-weight:600;color:var(--mut);padding:10px 0 6px}
 .trow .n{font-weight:600}.trow .p{color:var(--mut)}.trow .d{font-weight:600}.trow .d.ok{color:var(--okt)}.trow .d.ko{color:var(--ko)}
 .cm{font-size:13px;color:var(--mut);padding:0 0 12px;margin-top:-6px}
+.land{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 40px)}.lh{padding:28px 4px 18px}.lh h1{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:2px 0 0}
+.lt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px 48px 24px 22px;font:inherit;cursor:pointer}
+.lt .lk{font-size:26px;font-weight:700;letter-spacing:-.02em}.lt .ld{font-size:15px;font-weight:500}.lt .ln{font-size:14px;color:var(--mut)}.lt .lc{position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--mut)}.lt:active{opacity:.7}
+.lr{margin-top:auto;align-self:center;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:500;padding:14px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Carnet">
 </head>
@@ -429,7 +433,7 @@ function hipPick(v,sd,act){const val=v??0;
  ${v>0?`<div class="seg seg3" style="margin:8px 0 0">${SIDES.map((x,j)=>`<button class="chip ${sd===j?'on':''}" data-a="${act}side" data-v="${j}">${x}</button>`).join('')}</div>`:''}`}
 const DEF_MAX={arr:103,ej:122,sq:null,sdt:null};
 
-const S={rest:null,noteOpen:false,view:'home',week:1,day:null,i:0,maxes:{...DEF_MAX},sess:{},online:false,loading:true,slow:false,err:'',editing:null,saved:''};
+const S={rest:null,noteOpen:false,view:'accueil',week:1,day:null,i:0,maxes:{...DEF_MAX},sess:{},online:false,loading:true,slow:false,err:'',editing:null,saved:''};
 try{const w=+localStorage.getItem('c02week');if(w>=1&&w<=4)S.week=w}catch(e){}
 try{const b=JSON.parse(localStorage.getItem('c02backup')||'null');if(b){S.sess=b.sess||{};if(b.maxes)S.maxes={...DEF_MAX,...b.maxes}}}catch(e){}
 
@@ -496,14 +500,22 @@ const ic={todo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stro
  part:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
  done:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const WEEK=['lun','mar','mer','jeu','ven','sam','dim'];const ABR={lun:'Lun',mar:'Mar',mer:'Mer',jeu:'Jeu',ven:'Ven',sam:'Sam',dim:'Dim'};
+function accueil(){
+ const st=d=>{const s=S.sess[key(S.week,d)];return !s||s.status==='new'?0:s.status==='done'?2:1};
+ const done=DAYS.filter(d=>st(d)===2).length,next=DAYS.find(d=>st(d)!==2),p=next&&PROG[next];
+ const chev='<svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ return `<div class="land"><div class="lh"><div class="sub">Cycle 02 · 4 semaines</div><h1>Fondations</h1></div>
+ ${banner()}
+ <button class="lt" data-a="home"><span class="lk">Carnet</span><span class="ld">Semaine ${S.week} · ${done} sur 5${S.week===4?' · décharge':''}</span><span class="ln">${p?'Prochaine : '+p.n+' · '+p.t:'Semaine complète'}</span><span class="lc">${chev}</span></button>
+ <button class="lt" data-a="plan"><span class="lk">Programme</span><span class="ld">Planning et exercices</span><span class="ln">Infobulles : formats et consignes</span><span class="lc">${chev}</span></button>
+ <button class="lr" data-a="maxes">${ico.gear}<span>Maxes et données</span></button></div>`}
 function home(){
  const st=d=>{const s=S.sess[key(S.week,d)];return !s||s.status==='new'?0:s.status==='done'?2:1};
  const next=DAYS.find(d=>st(d)!==2);
  const done=DAYS.filter(d=>st(d)===2).length;
  const lab=['À faire','En cours','Rempli'];
- return `<div class="top hd"><div style="flex:1"><div class="sub">C02 · Fondations</div><h1>Semaine ${S.week}</h1></div><button class="gear" data-a="maxes" aria-label="Maxes et réglages">${ico.gear}</button></div>
- <div class="seg seg2 tabs"><button class="chip on" data-a="noop">Carnet</button><button class="chip" data-a="plan">Programme</button></div>
- <div class="prog"><div class="pbar"><span style="width:${done/5*100}%"></span></div><span>${done} sur 5${S.week===4?' · décharge':''}</span></div>
+ return `<div class="top hd"><button class="ib" data-a="accueil" aria-label="Accueil">${ico.back}</button><div style="flex:1"><div class="sub">C02 · Fondations</div><h1>Semaine ${S.week}</h1></div><button class="gear" data-a="maxes" aria-label="Maxes et réglages">${ico.gear}</button></div>
+  <div class="prog"><div class="pbar"><span style="width:${done/5*100}%"></span></div><span>${done} sur 5${S.week===4?' · décharge':''}</span></div>
  ${banner()}
  <div class="seg">${[1,2,3,4].map(w=>`<button class="chip ${w===S.week?'on':''}" data-a="week" data-v="${w}">S${w}</button>`).join('')}</div>
  <div class="list">${WEEK.map(d=>{
@@ -659,11 +671,11 @@ const A=document.getElementById('app');
 let EDT=null;try{EDT=localStorage.getItem('c02edt')}catch(e){}
 function saveEdt(h){EDT=h;try{localStorage.setItem('c02edt',h)}catch(e){}}
 function planHtml(){return document.getElementById('planSrc').textContent.split('<\\/script').join('</'+'script').replace('<!--EDT-->',EDT||'')}
-function openPlan(){var h=planHtml();var bar='<a href="#" onclick="location.reload();return false" style="position:fixed;z-index:99;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 16px;border-radius:22px;background:rgba(20,20,22,.88);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Carnet</a>';h=h.replace(/<\/body>/i,bar+'</body>');document.open();document.write(h);document.close();window.scrollTo(0,0)}
+function openPlan(){var h=planHtml();var bar='<a href="#" onclick="location.reload();return false" style="position:fixed;z-index:99;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 16px;border-radius:22px;background:rgba(20,20,22,.88);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Accueil</a>';h=h.replace(/<\/body>/i,bar+'</body>');document.open();document.write(h);document.close();window.scrollTo(0,0)}
 function planView(){return `<div class="top" style="margin-bottom:10px"><div style="flex:1"><div class="sub">C02 · Fondations</div><h1>Programme</h1></div></div>
  <div class="seg seg2 tabs"><button class="chip" data-a="home">Carnet</button><button class="chip on" data-a="noop">Programme</button></div>
  <div class="pwrap"><iframe id="planF" title="Planning et programme du cycle C02"></iframe></div>`}
-function render(){const y=S.view;A.innerHTML=y==='log'?log():y==='read'?read():y==='maxes'?maxes():y==='plan'?planView():home();bindText();document.body.classList.toggle('wide',y==='plan');if(y==='plan'){const f=document.getElementById('planF');if(f)f.srcdoc=document.getElementById('planSrc').textContent.split('<\\/script').join('</'+'script')}}
+function render(){const y=S.view;A.innerHTML=y==='log'?log():y==='read'?read():y==='maxes'?maxes():y==='plan'?planView():y==='accueil'?accueil():home();bindText();document.body.classList.toggle('wide',y==='plan');if(y==='plan'){const f=document.getElementById('planF');if(f)f.srcdoc=document.getElementById('planSrc').textContent.split('<\\/script').join('</'+'script')}}
 function bindText(){
  const xn=document.getElementById('xn');if(xn)xn.addEventListener('input',()=>{const e=PROG[S.day].ex[S.i];exState(e).note=xn.value;persist(key(S.week,S.day));refreshSave()});
  const ki=document.getElementById('kgi');if(ki){const upd=()=>{const e=PROG[S.day].ex[S.i],x=exState(e),t=ki.value.replace(',','.').trim(),v=parseFloat(t);x.kg=t===''||isNaN(v)?null:v;if(e.type==='emom')x.touched=1;const s=cur();if(s.status!=='done')s.status='open';persist(key(S.week,S.day));refreshSave()};ki.addEventListener('input',upd);ki.addEventListener('focus',()=>ki.select());ki.addEventListener('keydown',ev=>{if(ev.key==='Enter')ki.blur()})}
@@ -700,7 +712,7 @@ A.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)retu
  if(a==='tgl'){S.openEx=S.openEx||{};S.openEx[v]=!S.openEx[v];const y=scrollY;render();scrollTo(0,y);return}
  if(a==='progt'){S.progOpen=!S.progOpen;render();return}
  if(a==='prenote'){S.preNote=true;render();const t=document.getElementById('pn');if(t)t.focus();return}
- if(a==='plan'){openPlan();return;scrollTo(0,0);return}
+ if(a==='accueil'){S.view='accueil';render();return}if(a==='plan'){openPlan();return;scrollTo(0,0);return}
  if(a==='noop')return;
  if(a==='backup'){doBackup();return}
  if(a==='restore'){const f=document.getElementById('rf');if(f){f.onchange=()=>{if(f.files[0])doRestore(f.files[0])};f.click()}return}
