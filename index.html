@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>C02 · Fondations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -162,6 +162,7 @@ input.num{width:100%;min-height:50px;border-radius:14px;border:0;background:var(
 .lt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px 48px 24px 22px;font:inherit;cursor:pointer}
 .lt .lk{font-size:26px;font-weight:700;letter-spacing:-.02em}.lt .ld{font-size:15px;font-weight:500}.lt .ln{font-size:14px;color:var(--mut)}.lt .lc{position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--mut)}.lt:active{opacity:.7}
 .lr{margin-top:auto;align-self:center;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:500;padding:14px}
+*{touch-action:manipulation}input,textarea,select{font-size:max(16px,1em)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Carnet">
 </head>
@@ -671,7 +672,7 @@ const A=document.getElementById('app');
 let EDT=null;try{EDT=localStorage.getItem('c02edt')}catch(e){}
 function saveEdt(h){EDT=h;try{localStorage.setItem('c02edt',h)}catch(e){}}
 function planHtml(){return document.getElementById('planSrc').textContent.split('<\\/script').join('</'+'script').replace('<!--EDT-->',EDT||'')}
-function openPlan(){var h=planHtml();var bar='<a href="#" onclick="location.reload();return false" style="position:fixed;z-index:99;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 16px;border-radius:22px;background:rgba(20,20,22,.88);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Accueil</a>';h=h.replace(/<\/body>/i,bar+'</body>');document.open();document.write(h);document.close();window.scrollTo(0,0)}
+function openPlan(){var h=planHtml();h=h.replace(/<\/head>/i,'<style>*{touch-action:manipulation}</style></head>');var bar='<a href="#" onclick="location.reload();return false" style="position:fixed;z-index:99;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 16px;border-radius:22px;background:rgba(20,20,22,.88);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Accueil</a>';h=h.replace(/<\/body>/i,bar+'</body>');document.open();document.write(h);document.close();window.scrollTo(0,0)}
 function planView(){return `<div class="top" style="margin-bottom:10px"><div style="flex:1"><div class="sub">C02 · Fondations</div><h1>Programme</h1></div></div>
  <div class="seg seg2 tabs"><button class="chip" data-a="home">Carnet</button><button class="chip on" data-a="noop">Programme</button></div>
  <div class="pwrap"><iframe id="planF" title="Planning et programme du cycle C02"></iframe></div>`}
