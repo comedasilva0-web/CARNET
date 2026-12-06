@@ -436,7 +436,7 @@ const DEF_MAX={arr:103,ej:122,sq:null,sdt:null};
 
 const S={rest:null,noteOpen:false,view:'accueil',week:1,day:null,i:0,maxes:{...DEF_MAX},sess:{},online:false,loading:true,slow:false,err:'',editing:null,saved:''};
 try{const w=+localStorage.getItem('c02week');if(w>=1&&w<=4)S.week=w}catch(e){}
-try{const b=JSON.parse(localStorage.getItem('c02backup')||'null');if(b){S.sess=b.sess||{};if(b.maxes)S.maxes={...DEF_MAX,...b.maxes}}}catch(e){}
+if(window.ARCHIVE){S.sess=ARCHIVE.sess||{};S.maxes={...DEF_MAX,...(ARCHIVE.maxes||{})}}else try{const b=JSON.parse(localStorage.getItem('c02backup')||'null');if(b){S.sess=b.sess||{};if(b.maxes)S.maxes={...DEF_MAX,...b.maxes}}}catch(e){}
 
 const base=b=>b==='tla'?(S.maxes.arr?S.maxes.arr*1.1:null):S.maxes[b];
 const tm=b=>base(b)?base(b)*.9:null;
@@ -480,7 +480,7 @@ function exState(e){const s=cur();if(!s.ex[e.id]){const o={rows:planRows(e)};if(
 
 
 let db=null,col=null,timers={},writing={},again={};
-function backup(){try{localStorage.setItem('c02backup',JSON.stringify({sess:S.sess,maxes:S.maxes}))}catch(e){}}
+function backup(){if(window.ARCHIVE)return;try{localStorage.setItem('c02backup',JSON.stringify({sess:S.sess,maxes:S.maxes}))}catch(e){}}
 function persist(id){backup();S.saved='Enregistré sur ce téléphone';if(!col){refreshSave();return}
  clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),700)}
 async function flush(id){if(writing[id]){again[id]=1;return}writing[id]=1;
@@ -505,17 +505,17 @@ function accueil(){
  const st=d=>{const s=S.sess[key(S.week,d)];return !s||s.status==='new'?0:s.status==='done'?2:1};
  const done=DAYS.filter(d=>st(d)===2).length,next=DAYS.find(d=>st(d)!==2),p=next&&PROG[next];
  const chev='<svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- return `<div class="land"><div class="lh"><div class="sub">Cycle 02 · 4 semaines</div><h1>Fondations</h1></div>
+ return `<div class="land"><div class="lh"><div class="sub">Cycle 02 · 4 semaines${window.ARCHIVE?' · archive du '+esc(ARCHIVE.date):''}</div><h1>Fondations</h1></div>
  ${banner()}
- <button class="lt" data-a="home"><span class="lk">Carnet</span><span class="ld">Semaine ${S.week} · ${done} sur 5${S.week===4?' · décharge':''}</span><span class="ln">${p?'Prochaine : '+p.n+' · '+p.t:'Semaine complète'}</span><span class="lc">${chev}</span></button>
+ <button class="lt" data-a="home"><span class="lk">Carnet</span><span class="ld">Semaine ${S.week} · ${done} sur 5${S.week===4?' · décharge':''}</span><span class="ln">${window.ARCHIVE?'Lecture seule':p?'Prochaine : '+p.n+' · '+p.t:'Semaine complète'}</span><span class="lc">${chev}</span></button>
  <button class="lt" data-a="plan"><span class="lk">Programme</span><span class="ld">Planning et exercices</span><span class="ln">Infobulles : formats et consignes</span><span class="lc">${chev}</span></button>
- <button class="lr" data-a="maxes">${ico.gear}<span>Maxes et données</span></button></div>`}
+ ${window.ARCHIVE?'<button class="lr" data-a="csv"><span>Télécharger les séries (CSV)</span></button>':`<button class="lr" data-a="maxes">${ico.gear}<span>Maxes et données</span></button>`}</div>`}
 function home(){
  const st=d=>{const s=S.sess[key(S.week,d)];return !s||s.status==='new'?0:s.status==='done'?2:1};
  const next=DAYS.find(d=>st(d)!==2);
  const done=DAYS.filter(d=>st(d)===2).length;
  const lab=['À faire','En cours','Rempli'];
- return `<div class="top hd"><button class="ib" data-a="accueil" aria-label="Accueil">${ico.back}</button><div style="flex:1"><div class="sub">C02 · Fondations</div><h1>Semaine ${S.week}</h1></div><button class="gear" data-a="maxes" aria-label="Maxes et réglages">${ico.gear}</button></div>
+ return `<div class="top hd"><button class="ib" data-a="accueil" aria-label="Accueil">${ico.back}</button><div style="flex:1"><div class="sub">C02 · Fondations</div><h1>Semaine ${S.week}</h1></div>${window.ARCHIVE?'':`<button class="gear" data-a="maxes" aria-label="Maxes et réglages">${ico.gear}</button>`}</div>
   <div class="prog"><div class="pbar"><span style="width:${done/5*100}%"></span></div><span>${done} sur 5${S.week===4?' · décharge':''}</span></div>
  ${banner()}
  <div class="seg">${[1,2,3,4].map(w=>`<button class="chip ${w===S.week?'on':''}" data-a="week" data-v="${w}">S${w}</button>`).join('')}</div>
@@ -527,7 +527,7 @@ function home(){
   <span class="stc s${k}" title="${lab[k]}">${[ic.todo,ic.part,ic.done][k]}</span></button>`}).join('')}</div>
  <div class="legend"><span>${ic.todo} À faire</span><span>${ic.part} En cours</span><span>${ic.done} Rempli</span></div>`}
 
-function banner(){const n=Object.keys(S.sess).filter(k=>k.startsWith(CYC+'_')&&S.sess[k].status!=='new').length;let lb=0;try{lb=+localStorage.getItem('c02lastbak')||0}catch(e){}
+function banner(){if(window.ARCHIVE)return'';const n=Object.keys(S.sess).filter(k=>k.startsWith(CYC+'_')&&S.sess[k].status!=='new').length;let lb=0;try{lb=+localStorage.getItem('c02lastbak')||0}catch(e){}
  if(n&&Date.now()-lb>7*864e5)return`<div class="warn bak"><span>${lb?'Dernière sauvegarde il y a plus de 7 jours.':'Aucune sauvegarde du carnet pour l’instant.'}</span><button class="sec" data-a="backup">Sauvegarder</button></div>`;return''}
 
 function prevTxt(e){for(let w=S.week-1;w>=1;w--){const x=(S.sess[key(w,S.day)]||{ex:{}}).ex[e.id];if(x){const[t]=doneTxt(e,exNorm(e,x));if(t!=='—')return `S${w} · ${t}`}}return null}
@@ -635,7 +635,7 @@ function read(){const p=PROG[S.day],s=S.sess[key(S.week,S.day)]||{ex:{}},b=s.sta
  <div class="lbl">Hanche</div><div class="info">${hipRow('Avant',b.hip,b.hipSide)}${hipRow('Après',s.hip,s.hipSide)}</div>
  ${b.note||s.note?`<div class="lbl">Notes</div><div class="info">${b.note?`<div class="ir col2"><span>Avant</span><p>${esc(b.note)}</p></div>`:''}${s.note?`<div class="ir col2"><span>Après</span><p>${esc(s.note)}</p></div>`:''}</div>`:''}
  <div class="lbl">Exercices</div><div class="info rcard">${exr}</div>
- <div class="foot sticky">${S.confirm==='day'?`<div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Effacer cette séance ?</b><div style="display:flex;gap:8px"><button class="sec" style="flex:1" data-a="noconf">Annuler</button><button class="sec danger" style="flex:1" data-a="wipe" data-v="day">Effacer</button></div></div>`:`<div style="display:flex;gap:8px"><button class="sec" style="flex:1" data-a="open" data-v="${S.day}">Modifier</button><button class="sec danger" style="flex:1" data-a="askwipe" data-v="day">Effacer</button></div>`}<button class="big" data-a="home">Retour à la semaine</button></div>`}
+ <div class="foot sticky">${S.confirm==='day'?`<div class="card" style="display:flex;flex-direction:column;gap:10px"><b>Effacer cette séance ?</b><div style="display:flex;gap:8px"><button class="sec" style="flex:1" data-a="noconf">Annuler</button><button class="sec danger" style="flex:1" data-a="wipe" data-v="day">Effacer</button></div></div>`:`${window.ARCHIVE?'':`<div style="display:flex;gap:8px"><button class="sec" style="flex:1" data-a="open" data-v="${S.day}">Modifier</button><button class="sec danger" style="flex:1" data-a="askwipe" data-v="day">Effacer</button></div>`}`}<button class="big" data-a="home">Retour à la semaine</button></div>`}
 
 function maxes(){const m=S.maxes;
  const mrow=(k,l)=>`<div class="ir mx"><span>${l}</span><label class="bw"><input inputmode="decimal" data-m="${k}" value="${m[k]??''}" placeholder="—" aria-label="${l} en kg"><span>kg</span></label></div>`;
@@ -664,13 +664,14 @@ function doArchive(){const W=S.week,D=S.day;let html='',csv='cycle;semaine;jour;
     if(x&&x.rows)x.rows.forEach((r,j)=>{csv+=[CYC,w,p.n,b.date||'',b.lieu||'',(e.alt?e.alt[x.choice||0]:e.name),j+1,j>=nSets(e)?1:0,r.kg??'',r.parts?r.parts.join('+'):(r.reps??''),r.eff??'',r.st===1?'ok':r.st===2?'raté':''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')+'\n'})}
    html+='</table>'+(b.note?`<p><b>Avant :</b> ${esc(b.note)}</p>`:'')+(s.note?`<p><b>Après :</b> ${esc(s.note)}</p>`:'')}}
  S.week=W;S.day=D;
- const page=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnet ${CYC.toUpperCase()} · archive</title><style>body{font:15px/1.5 Inter,system-ui,sans-serif;margin:0;padding:24px;color:#1d1d1f}.j{max-width:900px;margin:0 auto}iframe{width:100%;border:0;display:block;min-height:600px}nav.ar{max-width:900px;margin:0 auto 8px;display:flex;gap:16px}nav.ar a{color:#0a66c2}h1{margin:0 0 4px}h2{margin:32px 0 8px;border-bottom:2px solid #1d1d1f}h3{margin:20px 0 6px;font-size:16px}h3 small{font-weight:400;color:#6e6e73}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e5e5ea;vertical-align:top}th{color:#6e6e73;font-weight:600}em{color:#c2413a;font-style:normal}i{color:#6e6e73}</style></head><body><nav class="ar"><a href="#carnet">Carnet</a><a href="#programme">Planning</a><a href="data:text/csv;charset=utf-8,${encodeURIComponent('\ufeff'+csv)}" download="${NOM}_Series.csv">Séries (CSV)</a></nav><div class="j" id="carnet"><h1>Carnet ${CYC.toUpperCase()} · Fondations</h1><p>Exporté le ${new Date().toLocaleDateString('fr-FR')} · maxes : arraché ${fk(S.maxes.arr)} · épaulé-jeté ${fk(S.maxes.ej)} · squat ${fk(S.maxes.sq)} · SDT ${fk(S.maxes.sdt)}</p>${html}</div><h2 class="j" id="programme">Planning</h2><iframe title="Programme" srcdoc="${planHtml().replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" onload="this.style.height=this.contentDocument.documentElement.scrollHeight+20+'px'"></iframe></body></html>`;
+ const arc=JSON.stringify({date:new Date().toLocaleDateString('fr-FR'),sess:S.sess,maxes:S.maxes,edt:EDT,csv}).replace(/</g,'\\u003c');
+ const page='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace('<head>','<head><script>window.ARCHIVE='+arc+'</'+'script>');
  dl(`${NOM}_Archive.html`,'text/html',page);
  try{localStorage.setItem('c02lastbak',Date.now())}catch(e){}S.saved='Archive exportée';render()}
 async function wipe(ids){for(const id of ids){delete S.sess[id];clearTimeout(timers[id]);if(col){try{await col.doc(id).delete()}catch(e){S.err='Effacement incomplet, réessaie avec du réseau.'}}}backup();S.confirm=null;S.rest=null;S.saved=S.err?'':'Saisies effacées';render()}
 
 const A=document.getElementById('app');
-let EDT=null;try{EDT=localStorage.getItem('c02edt')}catch(e){}
+let EDT=window.ARCHIVE?ARCHIVE.edt||null:null;if(!window.ARCHIVE)try{EDT=localStorage.getItem('c02edt')}catch(e){}
 function saveEdt(h){EDT=h;try{localStorage.setItem('c02edt',h)}catch(e){}}
 function planHtml(){return document.getElementById('planSrc').textContent.split('<\\/script').join('</'+'script').replace('<!--EDT-->',EDT||'')}
 function openPlan(){var h=planHtml();h=h.replace(/<\/head>/i,'<style>*{touch-action:manipulation}</style></head>');var bar='<a href="#" onclick="location.reload();return false" style="position:fixed;z-index:99;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:10px 16px;border-radius:22px;background:rgba(20,20,22,.88);color:#fff;font:600 15px -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">‹ Accueil</a>';h=h.replace(/<\/body>/i,bar+'</body>');document.open();document.write(h);document.close();window.scrollTo(0,0)}
@@ -699,6 +700,8 @@ A.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)retu
  if(a==='week'){S.week=+v;try{localStorage.setItem('c02week',v)}catch(e){}render();return}
  if(a==='maxes'){S.confirm=null;S.view='maxes';S.saved='';render();return}
  if(a==='home'){S.view='home';S.editing=null;wake(false);render();scrollTo(0,0);return}
+ if(window.ARCHIVE&&(a==='open'||a==='go')){const s=S.sess[key(S.week,v)];if(s&&s.status!=='new'){S.confirm=null;S.day=v;S.view='read';render();scrollTo(0,0)}return}
+ if(a==='csv'){dl(`${NOM}_Series.csv`,'text/csv','\ufeff'+ARCHIVE.csv);return}
  if(a==='open'||a==='go'){S.preNote=false;S.progOpen=false;wake(true);S.day=v;S.view='log';S.editing=key(S.week,v);const p=PROG[v];const s=S.sess[S.editing];if(!s||!s.start||!s.start.ok){S.i=-1}else{S.i=s.status!=='done'?p.ex.findIndex(e=>!isDone(e)):0;if(S.i<0)S.i=p.ex.length}S.saved='';render();scrollTo(0,0);return}
  if(a==='read'){S.confirm=null;S.day=v;S.view='read';render();scrollTo(0,0);return}
  if(a==='go'){const s=S.sess[key(S.week,v)];if(s&&s.status==='done'){S.confirm=null;S.day=v;S.view='read';render();scrollTo(0,0);return}}
