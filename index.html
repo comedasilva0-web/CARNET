@@ -158,6 +158,11 @@ input.num{width:100%;min-height:50px;border-radius:14px;border:0;background:var(
 .trow.h{font-size:12px;font-weight:600;color:var(--mut);padding:10px 0 6px}
 .trow .n{font-weight:600}.trow .p{color:var(--mut)}.trow .d{font-weight:600}.trow .d.ok{color:var(--okt)}.trow .d.ko{color:var(--ko)}
 .cm{font-size:13px;color:var(--mut);padding:0 0 12px;margin-top:-6px}
+.optc{margin:18px 0 0;padding:18px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;gap:6px}.optc>b{font-size:17px}.optc>span{font-size:14px;color:var(--mut)}
+.optb{display:flex;gap:8px;margin-top:10px}.optb .big{flex:1;margin:0}.optb .sec{flex:1}.skc .lbl{margin-top:8px}.skc .sec{margin-top:8px}
+.skb{margin-left:auto;color:var(--mut)}.pill.optp{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px currentColor;border:0;outline:1px dashed transparent}
+.cnt.skip{color:var(--mut);font-size:13px;font-weight:600}
+.stc.s1{color:#FF9F0A}.stc.s2{color:var(--ok)}.legend span:nth-child(2) svg{color:#FF9F0A}.legend span:nth-child(3) svg{color:var(--ok)}
 .land{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 40px)}.lh{padding:28px 4px 18px}.lh h1{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:2px 0 0}
 .lt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px 48px 24px 22px;font:inherit;cursor:pointer}
 .lt .lk{font-size:26px;font-weight:700;letter-spacing:-.02em}.lt .ld{font-size:15px;font-weight:500}.lt .ln{font-size:14px;color:var(--mut)}.lt .lc{position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--mut)}.lt:active{opacity:.7}
@@ -273,6 +278,7 @@ h1{font-size:19px}
 .lg{gap:6px 12px;font-size:12px}
 }
 .ex.ca{background:rgba(6,182,212,.16);border-color:#06B6D4}
+.ex.opt{background:transparent;border-left-style:dashed;outline:1.5px dashed rgba(6,182,212,.55);outline-offset:-1.5px}
 .ex.ca.has-tip::after{background:#06B6D4}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
 .ex.cmb{height:auto;min-height:46px;flex-direction:column;align-items:flex-start;justify-content:center;padding:6px 8px;gap:2px}
@@ -318,23 +324,22 @@ h1{font-size:19px}
 <div class="dh r"><b>Dimanche</b><span>Repos</span></div>
 
 
-<div class="rl" style="border:none"></div><div class="cell day"><div class="ex arr has-tip" data-tip="tip-cpa" tabindex="0">Combiné préparatoire</div><div class="ex arr fx two has-tip" data-tip="tip-asu" tabindex="0"><span>Arr pause + susp B</span><span>+ susp H</span></div><div class="ex spe fx has-tip" data-tip="tip-sq" tabindex="0">Squat nuque</div><div class="ex gen mi has-tip" data-tip="tip-le" tabindex="0">Leg extension</div></div><div class="cell day"><div class="ex epj has-tip" data-tip="tip-cpe" tabindex="0">Combiné préparatoire</div><div class="ex epj two has-tip" data-tip="tip-esu" tabindex="0"><span>Ép pause deb</span><span>+ susp deb + jt deb</span></div><div class="ex spe fx has-tip" data-tip="tip-sdt" tabindex="0">Soulevé de terre</div><div class="ex ca has-tip" data-tip="tip-skc" tabindex="0">Skill CrossFit</div></div><div class="cell off"></div><div class="cell day"><div class="ex arr two has-tip" data-tip="tip-ad" tabindex="0"><span>Arr deb</span><span>+ susp deb</span></div><div class="ex epj two has-tip" data-tip="tip-ejd" tabindex="0"><span>Ép deb</span><span>+ jeté</span></div><div class="ex gen gp has-tip" data-tip="tip-jef" tabindex="0">Jefferson thoracique</div><div class="ex ca has-tip" data-tip="tip-ski" tabindex="0">SkiErg</div></div><div class="cell day"><div class="alt"><div class="ex gen sa has-tip" data-tip="tip-sbj" tabindex="0">Seated box jump</div><div class="ex gen sa has-tip" data-tip="tip-bb" tabindex="0">Blaine broad</div></div><div class="ex spe has-tip" data-tip="tip-bs" tabindex="0">Box squat</div><div class="ss"><div class="ex gen mi has-tip" data-tip="tip-ha" tabindex="0">Hip airplane</div><div class="ex gen mi has-tip" data-tip="tip-cop" tabindex="0">90/90 Copenhagen dips</div></div><div class="ss"><div class="ex gen hc has-tip" data-tip="tip-dc" tabindex="0">DC haltères</div><div class="ex gen hc has-tip" data-tip="tip-tp" tabindex="0">Tirage planche</div></div></div><div class="cell day"><div class="ex arr fx has-tip" data-tip="tip-acp" tabindex="0">Arraché</div><div class="ex epj fx has-tip" data-tip="tip-ejc" tabindex="0">Épaulé-jeté</div><div class="ex spe has-tip" data-tip="tip-tla" tabindex="0">TLA</div><div class="ex gen gp has-tip" data-tip="tip-rh" tabindex="0">Reverse hyper</div></div><div class="cell off"></div>
+<div class="rl" style="border:none"></div><div class="cell day"><div class="ex arr has-tip" data-tip="tip-cpa" tabindex="0">Combiné préparatoire</div><div class="ex arr fx two has-tip" data-tip="tip-asu" tabindex="0"><span>THA + susp B</span><span>+ susp H</span></div><div class="ex spe fx has-tip" data-tip="tip-sq" tabindex="0">Squat nuque</div><div class="ex gen mi has-tip" data-tip="tip-le" tabindex="0">Leg extension</div></div><div class="cell day"><div class="ex epj has-tip" data-tip="tip-cpe" tabindex="0">Combiné préparatoire</div><div class="ex epj two has-tip" data-tip="tip-esu" tabindex="0"><span>Ép pause deb</span><span>+ susp deb + jt deb</span></div><div class="ex spe fx has-tip" data-tip="tip-sdt" tabindex="0">Soulevé de terre</div><div class="ex ca opt has-tip" data-tip="tip-skc" tabindex="0">Skill CrossFit</div></div><div class="cell off"></div><div class="cell day"><div class="ex arr two has-tip" data-tip="tip-ad" tabindex="0"><span>Arr deb</span><span>+ susp deb</span></div><div class="ex epj two has-tip" data-tip="tip-ejd" tabindex="0"><span>Ép deb</span><span>+ jeté</span></div><div class="ex gen gp has-tip" data-tip="tip-jef" tabindex="0">Jefferson thoracique</div><div class="ex ca opt has-tip" data-tip="tip-ski" tabindex="0">SkiErg</div></div><div class="cell day"><div class="ex gen sa has-tip" data-tip="tip-bb" tabindex="0">Blaine broad</div><div class="ex spe has-tip" data-tip="tip-bs" tabindex="0">Box squat</div><div class="ss"><div class="ex gen mi has-tip" data-tip="tip-ha" tabindex="0">Hip airplane</div><div class="ex gen mi has-tip" data-tip="tip-cop" tabindex="0">90/90 Copenhagen dips</div></div><div class="ss"><div class="ex gen hc has-tip" data-tip="tip-dc" tabindex="0">DC haltères</div><div class="ex gen hc has-tip" data-tip="tip-tp" tabindex="0">Tirage planche</div></div></div><div class="cell day"><div class="ex arr fx has-tip" data-tip="tip-acp" tabindex="0">Arraché</div><div class="ex epj fx has-tip" data-tip="tip-ejc" tabindex="0">Épaulé-jeté</div><div class="ex spe has-tip" data-tip="tip-tla" tabindex="0">TLA</div><div class="ex gen gp has-tip" data-tip="tip-rh" tabindex="0">Reverse hyper</div></div><div class="cell off"></div>
 </div></div>
 </div>
 </main>
 <div hidden>
-<template id="tip-skc"><div class="tt">Skill CrossFit</div><div class="ts">BMU, gymnastique, etc.</div><table class="tp"><tr><th>Durée</th><th>Intensité</th></tr><tr><td>20'</td><td>Technique</td></tr></table></template>
+<template id="tip-skc"><div class="tt">Skill CrossFit</div><div class="ts">Si le temps le permet · BMU, gymnastique, etc.</div><table class="tp"><tr><th>Durée</th><th>Intensité</th></tr><tr><td>20'</td><td>Technique</td></tr></table></template>
 <template id="tip-acp"><div class="tt">Arraché</div><div class="ts">% de l'arraché</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>2</td><td>60 %</td></tr><tr><td>2</td><td>5</td><td>2</td><td>65 %</td></tr><tr><td>3</td><td>5</td><td>1</td><td>70 %</td></tr><tr><td>4</td><td>3</td><td>1</td><td>55 %</td></tr></table></template>
 <template id="tip-ejc"><div class="tt">Épaulé-jeté</div><div class="ts">% de l'épaulé-jeté</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>1+1</td><td>60 %</td></tr><tr><td>2</td><td>5</td><td>1+1</td><td>65 %</td></tr><tr><td>3</td><td>5</td><td>1+1</td><td>70 %</td></tr><tr><td>4</td><td>3</td><td>1+1</td><td>55 %</td></tr></table></template>
-<template id="tip-ad"><div class="tt">Arraché deb + susp deb</div><div class="ts">Montée en charge + 1re série en strappo lento<br>% de l'arraché</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>2+1</td><td>50 %</td></tr><tr><td>2</td><td>5</td><td>2+1</td><td>55 %</td></tr><tr><td>3</td><td>5</td><td>1+1</td><td>60 %</td></tr><tr><td>4</td><td>3</td><td>1+1</td><td>45 %</td></tr></table></template>
+<template id="tip-ad"><div class="tt">Arraché deb + susp deb</div><div class="ts">1er arraché deb en strappo lento, le reste en classique<br>% de l'arraché</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>2+1</td><td>50 %</td></tr><tr><td>2</td><td>5</td><td>2+1</td><td>55 %</td></tr><tr><td>3</td><td>5</td><td>1+1</td><td>60 %</td></tr><tr><td>4</td><td>3</td><td>1+1</td><td>45 %</td></tr></table></template>
 <template id="tip-ejd"><div class="tt">Épaulé deb + jeté</div><div class="ts">% de l'épaulé-jeté</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>2+1</td><td>50 %</td></tr><tr><td>2</td><td>5</td><td>2+1</td><td>55 %</td></tr><tr><td>3</td><td>5</td><td>1+1</td><td>60 %</td></tr><tr><td>4</td><td>3</td><td>1+1</td><td>45 %</td></tr></table></template>
-<template id="tip-asu"><div class="tt">Arraché pause + susp basse + susp haute</div><div class="ts">Pause au-dessus du genou<br>% de l'arraché</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>1+1+1</td><td>55 %</td></tr><tr><td>2</td><td>5</td><td>1+1+1</td><td>60 %</td></tr><tr><td>3</td><td>5</td><td>1+1+1</td><td>65 %</td></tr><tr><td>4</td><td>3</td><td>1+1+1</td><td>50 %</td></tr></table></template>
-<template id="tip-esu"><div class="tt">Épaulé pause deb + susp deb<br>+ jeté deb</div><div class="ts">Pause au-dessus du genou<br>% de l'épaulé-jeté</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>2+1+1</td><td>55 %</td></tr><tr><td>2</td><td>5</td><td>2+1+1</td><td>60 %</td></tr><tr><td>3</td><td>5</td><td>1+1+1</td><td>65 %</td></tr><tr><td>4</td><td>3</td><td>1+1+1</td><td>50 %</td></tr></table></template>
-<template id="tip-cpe"><div class="tt">Combiné préparatoire</div><div class="ts">Épaulé force + passage d'épaulé deb + jeté force<br>% de l'épaulé-jeté</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>4</td><td>3+3+3</td><td>37 %</td></tr><tr><td>2</td><td>4</td><td>3+3+3</td><td>41 %</td></tr><tr><td>3</td><td>4</td><td>2+2+2</td><td>45 %</td></tr><tr><td>4</td><td>3</td><td>2+2+2</td><td>37 %</td></tr></table></template>
+<template id="tip-asu"><div class="tt">Tirage haut d'arraché + susp basse<br>+ susp haute</div><div class="ts">% de l'arraché</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>1+1+1</td><td>55 %</td></tr><tr><td>2</td><td>5</td><td>1+1+1</td><td>60 %</td></tr><tr><td>3</td><td>5</td><td>1+1+1</td><td>65 %</td></tr><tr><td>4</td><td>3</td><td>1+1+1</td><td>50 %</td></tr></table></template>
+<template id="tip-esu"><div class="tt">Épaulé pause deb + susp deb<br>+ jeté deb</div><div class="ts">Pause au-dessus du genou<br>% de l'épaulé-jeté</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>5</td><td>1+1+1</td><td>55 %</td></tr><tr><td>2</td><td>5</td><td>1+1+1</td><td>60 %</td></tr><tr><td>3</td><td>5</td><td>1+1+1</td><td>65 %</td></tr><tr><td>4</td><td>3</td><td>1+1+1</td><td>50 %</td></tr></table></template>
+<template id="tip-cpe"><div class="tt">Combiné préparatoire</div><div class="ts">Épaulé force + passage d'épaulé deb + jeté force<br>% de l'épaulé-jeté</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>4</td><td>2+2+2</td><td>37 %</td></tr><tr><td>2</td><td>4</td><td>2+2+2</td><td>41 %</td></tr><tr><td>3</td><td>4</td><td>2+2+2</td><td>45 %</td></tr><tr><td>4</td><td>3</td><td>1+1+1</td><td>37 %</td></tr></table></template>
 <template id="tip-cpa"><div class="tt">Combiné préparatoire</div><div class="ts">Strappo lento deb + passage d'arraché + chute<br>% de l'arraché</div><table class="tp"><tr><th>Sem.</th><th>Séries</th><th>Rép.</th><th>Intensité</th></tr><tr><td>1</td><td>4</td><td>2+2+2</td><td>29 %</td></tr><tr><td>2</td><td>4</td><td>2+2+2</td><td>32 %</td></tr><tr><td>3</td><td>4</td><td>2+2+2</td><td>34 %</td></tr><tr><td>4</td><td>3</td><td>1+1+1</td><td>29 %</td></tr></table></template>
-<template id="tip-bs"><div class="tt">Box squat</div><table class="tp"><tr><th>Format</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>EMOM 10</td><td>4 / minute</td><td>Progressive</td></tr></table></template>
-<template id="tip-sbj"><div class="tt">Seated box jump</div><table class="tp"><tr><th>Format</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>EMOM 10</td><td>1 / minute</td><td>Progressive</td></tr></table></template>
-<template id="tip-bb"><div class="tt">Blaine broad</div><table class="tp"><tr><th>Format</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>EMOM 10</td><td>1 / minute</td><td>Progressive</td></tr></table></template>
+<template id="tip-bs"><div class="tt">Box squat</div><table class="tp"><tr><th>Format</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>E2MOM 8</td><td>3–5 / tour</td><td>Progressive</td></tr></table></template>
+<template id="tip-bb"><div class="tt">Blaine broad</div><table class="tp"><tr><th>Format</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>EMOM 12</td><td>1 / minute</td><td>Progressive</td></tr></table></template>
 <template id="tip-sq"><div class="tt">Squat nuque · 5/3/1</div><div class="ts">Se baser sur 90 % du 1RM</div><table class="tp"><tr><th>Sem.</th><th>Série 1</th><th>Série 2</th><th>Série 3</th></tr><tr><td>1</td><td>65 % × 5<small>59 % 1RM</small></td><td>75 % × 5<small>68 % 1RM</small></td><td>85 % × 5+<small>77 % 1RM</small></td></tr><tr><td>2</td><td>70 % × 3<small>63 % 1RM</small></td><td>80 % × 3<small>72 % 1RM</small></td><td>90 % × 3+<small>81 % 1RM</small></td></tr><tr><td>3</td><td>75 % × 5<small>68 % 1RM</small></td><td>85 % × 3<small>77 % 1RM</small></td><td>95 % × 1+<small>86 % 1RM</small></td></tr><tr><td>4</td><td>40 % × 5<small>36 % 1RM</small></td><td>50 % × 5<small>45 % 1RM</small></td><td>60 % × 5<small>54 % 1RM</small></td></tr></table><div class="tn">Bloc suivant = + 2,5 à 5 kg sur le 1RM</div></template>
 <template id="tip-sdt"><div class="tt">Soulevé de terre · 5/3/1</div><div class="ts">Se baser sur 90 % du 1RM</div><table class="tp"><tr><th>Sem.</th><th>Série 1</th><th>Série 2</th><th>Série 3</th></tr><tr><td>1</td><td>65 % × 5<small>59 % 1RM</small></td><td>75 % × 5<small>68 % 1RM</small></td><td>85 % × 5+<small>77 % 1RM</small></td></tr><tr><td>2</td><td>70 % × 3<small>63 % 1RM</small></td><td>80 % × 3<small>72 % 1RM</small></td><td>90 % × 3+<small>81 % 1RM</small></td></tr><tr><td>3</td><td>75 % × 5<small>68 % 1RM</small></td><td>85 % × 3<small>77 % 1RM</small></td><td>95 % × 1+<small>86 % 1RM</small></td></tr><tr><td>4</td><td>40 % × 5<small>36 % 1RM</small></td><td>50 % × 5<small>45 % 1RM</small></td><td>60 % × 5<small>54 % 1RM</small></td></tr></table><div class="tn">Bloc suivant = + 2,5 à 5 kg sur le 1RM</div></template>
 <template id="tip-tla"><div class="tt">TLA · 5/3/1</div><div class="ts">1RM TLA = 110 % arraché<br>Se baser sur 90 % du 1RM</div><table class="tp"><tr><th>Sem.</th><th>Série 1</th><th>Série 2</th><th>Série 3</th></tr><tr><td>1</td><td>65 % × 5<small>64 % arr.</small></td><td>75 % × 5<small>74 % arr.</small></td><td>85 % × 5+<small>84 % arr.</small></td></tr><tr><td>2</td><td>70 % × 3<small>69 % arr.</small></td><td>80 % × 3<small>79 % arr.</small></td><td>90 % × 3+<small>89 % arr.</small></td></tr><tr><td>3</td><td>75 % × 5<small>74 % arr.</small></td><td>85 % × 3<small>84 % arr.</small></td><td>95 % × 1+<small>94 % arr.</small></td></tr><tr><td>4</td><td>40 % × 5<small>40 % arr.</small></td><td>50 % × 5<small>50 % arr.</small></td><td>60 % × 5<small>59 % arr.</small></td></tr></table><div class="tn">Séries + : arrêt dès que l'accélération chute<br>Bloc suivant = + 2,5 à 5 kg sur le 1RM</div></template>
@@ -345,7 +350,7 @@ h1{font-size:19px}
 <template id="tip-tp"><div class="tt">Tirage planche</div><table class="tp"><tr><th>Séries</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>3</td><td>8–15</td><td>2 RER</td></tr></table></template>
 <template id="tip-jef"><div class="tt">Jefferson thoracique</div><table class="tp"><tr><th>Séries</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>3</td><td>10–20</td><td>2 RER</td></tr></table></template>
 <template id="tip-rh"><div class="tt">Reverse hyper</div><table class="tp"><tr><th>Séries</th><th>Répétitions</th><th>Intensité</th></tr><tr><td>3</td><td>10–20</td><td>2 RER</td></tr></table></template>
-<template id="tip-ski"><div class="tt">SkiErg</div><table class="tp"><tr><th>Séries</th><th>Durée</th><th>Intensité</th></tr><tr><td>1</td><td>20'</td><td>RPE 4–5</td></tr></table></template>
+<template id="tip-ski"><div class="tt">SkiErg</div><div class="ts">Si le temps le permet</div><table class="tp"><tr><th>Séries</th><th>Durée</th><th>Intensité</th></tr><tr><td>1</td><td>20'</td><td>RPE 4–5</td></tr></table></template>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -398,22 +403,22 @@ const R=(id,name,cat,reps,o={})=>({id,name,cat,type:'renfo',sets:3,reps,...o});
 const PROG={
  lun:{n:'Lundi',t:'ARR & SQUAT',w:'AFHMA · 2h max',ex:[
   P('cpa','Combiné préparatoire','arr','arr',[[4,'2+2+2',29],[4,'2+2+2',32],[4,'2+2+2',34],[3,'1+1+1',29]],{d:"Strappo lento deb + passage d'arraché + chute"}),
-  P('asu','Arr pause + susp B + susp H','arr','arr',[[5,'1+1+1',55],[5,'1+1+1',60],[5,'1+1+1',65],[3,'1+1+1',50]],{d:'Pause au-dessus du genou',fx:1}),
+  P('asu','THA + susp B + susp H','arr','arr',[[5,'1+1+1',55],[5,'1+1+1',60],[5,'1+1+1',65],[3,'1+1+1',50]],{fx:1}),
   F('sq','Squat nuque','sq',{fx:1}),
   R('le','Leg extension','mi','8–15')]},
  mar:{n:'Mardi',t:'EJ & HINGE',w:'AXB · 1h30 max',ex:[
-  P('cpe','Combiné préparatoire','ej','ej',[[4,'3+3+3',37],[4,'3+3+3',41],[4,'2+2+2',45],[3,'2+2+2',37]],{d:"Épaulé force + passage d'épaulé deb + jeté force"}),
-  P('esu','Ép pause deb + susp deb + jt deb','ej','ej',[[5,'2+1+1',55],[5,'2+1+1',60],[5,'1+1+1',65],[3,'1+1+1',50]],{d:'Pause au-dessus du genou'}),
+  P('cpe','Combiné préparatoire','ej','ej',[[4,'2+2+2',37],[4,'2+2+2',41],[4,'2+2+2',45],[3,'1+1+1',37]],{d:"Épaulé force + passage d'épaulé deb + jeté force"}),
+  P('esu','Ép pause deb + susp deb + jt deb','ej','ej',[[5,'1+1+1',55],[5,'1+1+1',60],[5,'1+1+1',65],[3,'1+1+1',50]],{d:'Pause au-dessus du genou'}),
   F('sdt','Soulevé de terre','sdt',{fx:1}),
-  {id:'skc',name:'Skill CrossFit',cat:'ca',type:'time',dur:20,inf:[['Durée',"20'"],['Contenu','Technique : BMU, gymnastique…']]}]},
+  {id:'skc',name:'Skill CrossFit',cat:'ca',type:'time',dur:20,opt:1,inf:[['Durée',"20'"],['Contenu','Technique : BMU, gymnastique…']]}]},
  jeu:{n:'Jeudi',t:'DEB & NRJ',w:'AXB · 1h30 max',ex:[
-  P('ad','Arr deb + susp deb','arr','arr',[[5,'2+1',50],[5,'2+1',55],[5,'1+1',60],[3,'1+1',45]],{d:'Montée en charge + 1re série en strappo lento'}),
+  P('ad','Arr deb + susp deb','arr','arr',[[5,'2+1',50],[5,'2+1',55],[5,'1+1',60],[3,'1+1',45]],{d:'1er arraché deb en strappo lento, le reste en classique'}),
   P('ejd','Ép deb + jeté','ej','ej',[[5,'2+1',50],[5,'2+1',55],[5,'1+1',60],[3,'1+1',45]]),
   R('jef','Jefferson thoracique','core','10–20'),
-  {id:'ski',name:'SkiErg',cat:'ca',type:'time',dur:20,inf:[['Durée',"20'"],['Intensité','RPE 4–5']]}]},
+  {id:'ski',name:'SkiErg',cat:'ca',type:'time',dur:20,opt:1,inf:[['Durée',"20'"],['Intensité','RPE 4–5']]}]},
  ven:{n:'Vendredi',t:'PPG & RENFO',w:'AFHMA · 2h max',ex:[
-  {id:'jmp',name:'Saut',cat:'saut',type:'emom',min:10,rpm:1,alt:['Seated box jump','Blaine broad'],inf:[['Format','EMOM 10'],['Répétitions','1 par minute'],['Intensité','Progressive']],kgl:'Lest max (optionnel)'},
-  {id:'bs',name:'Box squat',cat:'force',type:'emom',min:10,rpm:4,inf:[['Format','EMOM 10'],['Répétitions','4 par minute'],['Intensité','Progressive']],kgl:'Charge max atteinte'},
+  {id:'jmp',name:'Blaine broad',cat:'saut',type:'emom',min:12,rpm:1,inf:[['Format','EMOM 12'],['Répétitions','1 par minute'],['Intensité','Progressive']],kgl:'Lest max (optionnel)'},
+  {id:'bs',name:'Box squat',cat:'force',type:'emom',min:8,every:2,rpm:5,rng:'3–5',d:'Départ toutes les 2 min · 5 reps au début, 3 quand ça devient dur',inf:[['Format','E2MOM 8'],['Répétitions','3–5 par tour'],['Intensité','Progressive']],kgl:'Charge max atteinte'},
   R('ha','Hip airplane','mi','8–15',{ss:'SS 1'}),R('cop','90/90 Copenhagen dips','mi','8–15',{ss:'SS 1'}),
   R('dc','DC haltères','ms','8–15',{ss:'SS 2'}),R('tp','Tirage planche','ms','8–15',{ss:'SS 2'})]},
  sam:{n:'Samedi',t:'COMP',w:'AFHMA · 2h max',ex:[
@@ -536,7 +541,7 @@ function info(e){const pv=prevTxt(e)||'—';let a;
  if(e.type==='pct'){const[st,r,p]=wk(e),k=ownKg(e);a=[`${st} × ${r}`,`${p} %${k!=null?' · '+fk(k)+' kg':''}`,e.d||'—']}
  else if(e.type==='531'){const W=W531[S.week-1],b=base(e.base),pl=W[2][1];a=[`3 séries · ${W.map(w=>w[1]).join(' / ')}`,`${W.map(w=>w[0]).join(' · ')} %${b?' · base '+fk(Math.round(b*.9))+' kg':' · 1RM à renseigner'}`,String(pl).includes('+')?`Série + : ${parseInt(pl)} min${e.rule?', stop si l’accélération chute':''}`:'—']}
  else if(e.type==='renfo')a=[`${e.sets} × ${e.reps}`,'2 RER','—'];
- else if(e.type==='emom')a=[`EMOM ${e.min} · ${e.rpm} par minute`,'Progressive','—'];
+ else if(e.type==='emom')a=[`${e.every?'E'+e.every+'MOM':'EMOM'} ${e.min} · ${e.rng||e.rpm} par ${e.every?'tour':'minute'}`,'Progressive',e.d||'—'];
  else a=[`1 × ${e.dur}'`,(e.inf.find(r=>r[0]==='Intensité')||['','—'])[1],(e.inf.find(r=>r[0]==='Contenu')||['','—'])[1]];
  return [['Prévu',a[0]],['Intensité',a[1]],['Consigne',a[2]],['Dernière fois',pv]]}
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
@@ -559,7 +564,7 @@ function startScreen(){const p=PROG[S.day],b=startState();
 function log(){
  if(S.i<0)return startScreen();
  const p=PROG[S.day],ex=p.ex,n=ex.length,end=S.i>=n,s=cur();
- const bars=`<div class="bars" style="grid-template-columns:repeat(${n+1},minmax(0,1fr))">${ex.map((e,k)=>`<button data-a="jump" data-v="${k}" aria-label="Aller à ${esc(e.alt?e.alt.join(' / '):e.name)}"><span style="background:${k===S.i?'var(--ink)':isDone(e)?'var(--ok)':''}"></span></button>`).join('')}<button data-a="jump" data-v="${n}" aria-label="Fin de séance"><span style="background:${end?'var(--ink)':s.status==='done'?'var(--ok)':''}"></span></button></div>`;
+ const bars=`<div class="bars" style="grid-template-columns:repeat(${n+1},minmax(0,1fr))">${ex.map((e,k)=>`<button data-a="jump" data-v="${k}" aria-label="Aller à ${esc(e.alt?e.alt.join(' / '):e.name)}"><span style="background:${k===S.i?'var(--ink)':isSkip(e)?'var(--mut)':isDone(e)?'var(--ok)':''}"></span></button>`).join('')}<button data-a="jump" data-v="${n}" aria-label="Fin de séance"><span style="background:${end?'var(--ink)':s.status==='done'?'var(--ok)':''}"></span></button></div>`;
  const head=`<div class="top"><button class="ib" data-a="home" aria-label="Retour au cycle">${ico.back}</button><div style="flex:1"><div class="sub">${p.n} · S${S.week} · ${end?'fin':'exercice '+(S.i+1)+' / '+n}</div><div class="save" id="sv">${esc(S.err||S.saved)}</div></div></div>${bars}`;
  if(end){return head+`<div class="exn">Fin de séance</div><div class="plan">${summary()}</div>
   <div class="lbl">Hanche sur la séance</div>${hipPick(s.hip,s.hipSide,'hip')}
@@ -567,10 +572,13 @@ function log(){
   <div class="foot sticky"><div class="nav"><button class="ib" data-a="prev" aria-label="Revenir au dernier exercice">${ico.back}</button><button class="big" data-a="close">Clore la séance</button></div></div>`}
  const e=ex[S.i],x=exState(e),[cn,cc]=CAT[e.cat],np=nSets(e);
  const combo=e.type==='pct'&&/\+/.test(wk(e)[1]);
- const fmt=combo?'Combiné':e.type==='531'?'5/3/1':e.type==='emom'?'EMOM':e.ss||'';
+ const fmt=combo?'Combiné':e.type==='531'?'5/3/1':e.type==='emom'?(e.every?'E'+e.every+'MOM':'EMOM'):e.ss||'';
  const effKind=e.type==='renfo'?'RER':e.type==='531'?'RER':e.type==='time'?'RPE':null;
  const cur0=x.rows.findIndex(q=>!q.st);
- let body='';
+ let body='';const undec=e.opt&&x.skip==null;
+ if(undec)body=`<div class="optc"><b>Facultatif</b><span>Si le temps le permet</span><div class="optb"><button class="big" data-a="optdo">Je le fais</button><button class="sec" data-a="skip">Je passe</button></div></div>`;
+ else if(x.skip)body=`<div class="optc skc"><b>Non fait</b><div class="lbl">Pourquoi ? <span>facultatif</span></div><textarea id="skn" style="min-height:52px" placeholder="Manque de temps, douleur, matériel…">${esc(x.skipNote||'')}</textarea><button class="sec" data-a="unskip">Je le fais finalement</button></div>`;
+ else{
  if(e.alt)body+=`<div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 0">${e.alt.map((a,j)=>`<button class="chip ${x.choice===j?'on':''}" data-a="choice" data-v="${j}">${esc(a)}</button>`).join('')}</div>`;
  body+=`<div class="lbl">Séries</div><div class="rows">${x.rows.map((r,j)=>{
   const xt=j>=np,sub=e.type==='531'&&j<3?`${W531[S.week-1][j][0]} %`:xt?'ajoutée':'';
@@ -581,11 +589,11 @@ function log(){
    <div class="kst"><button data-a="kgr" data-v="${j}:-1" aria-label="Moins 1 série ${j+1}">−</button><input class="kgr" data-k="${j}" inputmode="decimal" enterkeyhint="done" value="${r.kg??''}" placeholder="—" aria-label="${e.type==='time'?'Durée en minutes':'Charge en kg'} série ${j+1}"><button data-a="kgr" data-v="${j}:1" aria-label="Plus 1 série ${j+1}">+</button></div>
    ${repCell}${effCell}
    <button class="dot s${r.st}" data-a="set" data-v="${j}" aria-label="Valider série ${j+1}">${r.st===1?'✓':r.st===2?'✗':''}</button></div>`}).join('')}</div>
-  <div class="addrow"><button class="sec" data-a="addset">+ Série</button>${x.rows.length>np?'<button class="sec" data-a="rmset">− Retirer</button>':''}${x.note||S.noteOpen?'':'<button class="sec" data-a="note">+ Note</button>'}</div>`;
- if(x.note||S.noteOpen)body+=`<div class="lbl">Note <span>la dictée du clavier marche ici</span></div><textarea id="xn" style="min-height:52px" placeholder="Une remarque sur l’exercice">${esc(x.note||'')}</textarea>`;
- const pills=`<div class="pills"><span class="pill" style="background:${cc}33;color:${cc}">${cn}</span>${fmt?`<span class="pill">${fmt}</span>`:''}${e.fx?'<span class="pill fxp">Contrainte hanche</span>':''}</div>`;
+  <div class="addrow"><button class="sec" data-a="addset">+ Série</button>${x.rows.length>np?'<button class="sec" data-a="rmset">− Retirer</button>':''}${x.note||S.noteOpen?'':'<button class="sec" data-a="note">+ Note</button>'}<button class="sec skb" data-a="skip">Non fait</button></div>`;
+ if(x.note||S.noteOpen)body+=`<div class="lbl">Note <span>la dictée du clavier marche ici</span></div><textarea id="xn" style="min-height:52px" placeholder="Une remarque sur l’exercice">${esc(x.note||'')}</textarea>`;}
+ const pills=`<div class="pills"><span class="pill" style="background:${cc}33;color:${cc}">${cn}</span>${fmt?`<span class="pill">${fmt}</span>`:''}${e.fx?'<span class="pill fxp">Contrainte hanche</span>':''}${e.opt?'<span class="pill optp">Facultatif</span>':''}</div>`;
  return head+pills+`<div class="exn">${esc(e.name)}</div><div class="info">${info(e).map(([l,v])=>`<div class="ir"><span>${l}</span><b class="${v==='—'?'dim':''}">${esc(v)}</b></div>`).join('')}</div>${body}
- <div class="foot sticky">${restHtml()}<div class="nav"><button class="ib" data-a="prev" aria-label="Exercice précédent">${ico.back}</button><button class="sec allb" data-a="all" aria-label="Tout valider comme prévu">✓ Tout</button><button class="big" data-a="next">${S.i===n-1?'Terminer':'Exercice suivant'}</button></div></div>`}
+ <div class="foot sticky">${restHtml()}<div class="nav"><button class="ib" data-a="prev" aria-label="Exercice précédent">${ico.back}</button>${x.skip||e.opt&&x.skip==null?'':'<button class="sec allb" data-a="all" aria-label="Tout valider comme prévu">✓ Tout</button>'}<button class="big" data-a="next">${S.i===n-1?'Terminer':'Exercice suivant'}</button></div></div>`}
 
 const mmss=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function restHtml(){if(!S.rest)return'';const el=(Date.now()-S.rest.t0)/1000;
@@ -594,23 +602,24 @@ function tick(){if(!S.rest||S.view!=='log')return;const v=document.getElementByI
 setInterval(tick,1000);
 let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.view==='log')wake(true)});
-function isDone(e){const s=S.sess[key(S.week,S.day)];const x=s&&s.ex[e.id];if(!x)return false;const r=x.rows||[];return r.length>0&&r.every(v=>v.st>0)}
+function isSkip(e){const s=S.sess[key(S.week,S.day)];const x=s&&s.ex[e.id];return !!(x&&x.skip)}
+function isDone(e){const s=S.sess[key(S.week,S.day)];const x=s&&s.ex[e.id];if(!x)return false;if(x.skip)return true;const r=x.rows||[];return r.length>0&&r.every(v=>v.st>0)}
 
-function summary(){const s=cur();let ok=0,all=0;for(const e of PROG[S.day].ex){const x=s.ex[e.id];if(x&&x.rows){all+=x.rows.length;ok+=x.rows.filter(v=>v.st===1).length}}return `${ok} série${ok>1?'s':''} réussie${ok>1?'s':''} sur ${all} saisies`}
+function summary(){const s=cur();let ok=0,all=0;for(const e of PROG[S.day].ex){const x=s.ex[e.id];if(x&&x.rows&&!x.skip){all+=x.rows.length;ok+=x.rows.filter(v=>v.st===1).length}}return `${ok} série${ok>1?'s':''} réussie${ok>1?'s':''} sur ${all} saisies`}
 
-function doneTxt(e,x){if(!x||!x.rows)return['—',''];
+function doneTxt(e,x){if(x&&x.skip)return['Non fait'+(x.skipNote?' · '+x.skipNote:''),''];if(!x||!x.rows)return['—',''];
  const r=x.rows.filter(v=>v.st>0);if(!r.length)return['—',''];
  const ok=r.filter(v=>v.st===1).length,ko=r.length-ok;
  if(e.type==='time'){const v=x.rows[0];return[`${fk(v.kg)}'${v.eff!=null?' · RPE '+v.eff:''}`,ko?'ko':'ok']}
  const kgs=[...new Set(r.map(v=>fk(v.kg)))],reps=r.map(v=>v.reps);
- let t=`${ok}/${x.rows.length}${e.type==='emom'?' min':''} · ${kgs.join('-')} kg`;
+ let t=`${ok}/${x.rows.length}${e.type==='emom'?(e.every?' tours':' min'):''} · ${kgs.join('-')} kg`;
  if((e.type!=='pct'&&e.type!=='emom'||new Set(reps).size>1)&&!(e.type==='pct'&&/\+/.test(String(e.wk[S.week-1][1]))))t+=` × ${reps.join('-')}`;
  const ef=r.map(v=>v.eff).filter(v=>v!=null).map(v=>v>=5?'5+':v);if(ef.length)t+=` · RER ${ef.join('-')}`;
  if(e.alt)t+=' · '+e.alt[x.choice||0];
  if(e.type==='pct'&&/\+/.test(String(e.wk[S.week-1][1]))){const pp=String(e.wk[S.week-1][1]).split('+').map(Number),nm=mvNames(e),f=[];x.rows.forEach((r,j)=>{if(r.parts)r.parts.forEach((q,m)=>{if(q<pp[m])f.push(`S${j+1} : ${nm[m]}${pp[m]>1?' '+q+'/'+pp[m]:' ratée'}`)})});if(f.length)t+=' · '+f.join(', ')}
  return[t,ko?'ko':'ok']}
 
-function recap(e,x){if(!x||!x.rows)return null;const r=x.rows.filter(v=>v.st>0);if(!r.length)return null;
+function recap(e,x){if(x&&x.skip)return {cnt:'Non fait',cls:'skip',det:x.skipNote||'',fails:[]};if(!x||!x.rows)return null;const r=x.rows.filter(v=>v.st>0);if(!r.length)return null;
  const ok=r.filter(v=>v.st===1).length,ko=r.length-ok,tot=x.rows.length,combo=e.type==='pct'&&/\+/.test(String(e.wk[S.week-1][1]));
  let det='';
  if(e.type==='time'){const v=x.rows[0];det=`${fk(v.kg)} min${v.eff!=null?' · RPE '+v.eff:''}`}
@@ -620,13 +629,13 @@ function recap(e,x){if(!x||!x.rows)return null;const r=x.rows.filter(v=>v.st>0);
   if(e.alt)det+=' · '+e.alt[x.choice||0]}
  const fails=[];if(combo){const pp=String(e.wk[S.week-1][1]).split('+').map(Number),nm=mvNames(e);x.rows.forEach((v,j)=>{if(v.parts)v.parts.forEach((q,m)=>{if(q<pp[m])fails.push(`Série ${j+1} : ${nm[m]}${pp[m]>1?' '+q+'/'+pp[m]:' ratée'}`)})})}
  x.rows.forEach((v,j)=>{if(v.st===2&&!(combo&&v.parts&&v.parts.some((q,m)=>q<String(e.wk[S.week-1][1]).split('+').map(Number)[m])))fails.push(`Série ${j+1} ratée`)});
- return {cnt:`${ok}/${tot}${e.type==='emom'?' min':''}`,cls:ko?'ko':ok===tot?'ok':'part',det,fails}}
+ return {cnt:`${ok}/${tot}${e.type==='emom'?(e.every?' tours':' min'):''}`,cls:ko?'ko':ok===tot?'ok':'part',det,fails}}
 function read(){const p=PROG[S.day],s=S.sess[key(S.week,S.day)]||{ex:{}},b=s.start||{};S.openEx=S.openEx||{};
  const dt=b.date?new Date(b.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';
  const hipRow=(l,v,sd)=>`<div class="ir"><span>${l}</span><b class="${v==null?'dim':''}">${esc(hipTxt(v,sd))}</b></div>`;
  const exr=p.ex.map(e=>{const x=s.ex[e.id],rc=recap(e,x),op=!!S.openEx[e.id],pk=e.type==='pct'&&ownKg(e)!=null?` · ${fk(ownKg(e))} kg`:'';
   const combo=e.type==='pct'&&/\+/.test(String(e.wk[S.week-1][1]));
-  const npl=nSets(e);const rows=x&&x.rows?x.rows.map((r,j)=>{const xt=j>=npl;const reps=e.type==='time'?'—':combo&&r.parts?r.parts.join('+'):(r.reps??'—');const ef=r.eff==null?'':(e.type==='time'?'RPE ':'RER ')+(r.eff>=5&&e.type!=='time'?'5+':r.eff);
+  const npl=nSets(e);const rows=x&&x.skip?`<div class="crow nil">Non fait${x.skipNote?' · '+esc(x.skipNote):''}</div>`:x&&x.rows?x.rows.map((r,j)=>{const xt=j>=npl;const reps=e.type==='time'?'—':combo&&r.parts?r.parts.join('+'):(r.reps??'—');const ef=r.eff==null?'':(e.type==='time'?'RPE ':'RER ')+(r.eff>=5&&e.type!=='time'?'5+':r.eff);
    return `<div class="crow ${xt?'xtra':''}"><span class="cn">${xt?'+'+(j-npl+1):j+1}${r.plus?'+':''}</span><b>${r.kg!=null?fk(r.kg)+(e.type==='time'?' min':' kg'):'—'}</b><span>${esc(String(reps))}</span><span class="ce">${ef}</span><i class="cs s${r.st}">${r.st===1?'✓':r.st===2?'✗':''}</i></div>`}).join(''):'<div class="crow nil">Rien saisi</div>';
   return `<div class="cx ${op?'open':''}"><button class="cxh" data-a="tgl" data-v="${e.id}" aria-expanded="${op}"><span class="cxt"><b>${esc(e.alt?e.alt.join(' / '):e.name)}</b><small>${esc(plan(e).replace(/ · 2 RER$/,'')+pk)}</small></span><span class="cnt ${rc?rc.cls:''}">${rc?rc.cnt:'—'}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;color:var(--mut);transform:rotate(${op?180:0}deg)"><path d="M6 9l6 6 6-6"/></svg></button>
   ${op?`<div class="cxb">${rows}${rc&&rc.fails.length?`<div class="rxf">${rc.fails.map(f=>esc(f)).join('<br>')}</div>`:''}${x&&x.note?`<div class="rxn">« ${esc(x.note)} »</div>`:''}</div>`:''}</div>`}).join('');
@@ -661,7 +670,7 @@ function doArchive(){const W=S.week,D=S.day;let html='',csv='cycle;semaine;jour;
   for(const d of DAYS){S.day=d;const p=PROG[d],s=S.sess[key(w,d)];if(!s||s.status==='new'){html+=`<h3>${p.n} · ${p.t} <small>non saisie</small></h3>`;continue}
    const b=s.start||{};html+=`<h3>${p.n} · ${p.t} <small>${esc(b.date||'')} · ${esc(b.lieu||'')} · wellness ${wscore(b)??'—'}/30 · hanche ${esc(hipTxt(b.hip,b.hipSide))} → ${esc(hipTxt(s.hip,s.hipSide))}</small></h3><table><tr><th>Exercice</th><th>Prévu</th><th>Fait</th><th>Bilan</th></tr>`;
    for(const e of p.ex){const x=s.ex[e.id],rc=recap(e,x);html+=`<tr><td>${esc(e.alt?e.alt.join(' / '):e.name)}</td><td>${esc(plan(e))}</td><td>${esc(rc?rc.det:'—')}${rc&&rc.fails.length?'<br><em>'+rc.fails.map(esc).join(', ')+'</em>':''}${x&&x.note?'<br><i>« '+esc(x.note)+' »</i>':''}</td><td>${rc?rc.cnt:'—'}</td></tr>`;
-    if(x&&x.rows)x.rows.forEach((r,j)=>{csv+=[CYC,w,p.n,b.date||'',b.lieu||'',(e.alt?e.alt[x.choice||0]:e.name),j+1,j>=nSets(e)?1:0,r.kg??'',r.parts?r.parts.join('+'):(r.reps??''),r.eff??'',r.st===1?'ok':r.st===2?'raté':''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')+'\n'})}
+    if(x&&x.skip)csv+=[CYC,w,p.n,b.date||'',b.lieu||'',e.name,'','','','','','non fait'+(x.skipNote?' : '+x.skipNote:'')].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')+'\n';else if(x&&x.rows)x.rows.forEach((r,j)=>{csv+=[CYC,w,p.n,b.date||'',b.lieu||'',(e.alt?e.alt[x.choice||0]:e.name),j+1,j>=nSets(e)?1:0,r.kg??'',r.parts?r.parts.join('+'):(r.reps??''),r.eff??'',r.st===1?'ok':r.st===2?'raté':''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')+'\n'})}
    html+='</table>'+(b.note?`<p><b>Avant :</b> ${esc(b.note)}</p>`:'')+(s.note?`<p><b>Après :</b> ${esc(s.note)}</p>`:'')}}
  S.week=W;S.day=D;
  const arc=JSON.stringify({date:new Date().toLocaleDateString('fr-FR'),sess:S.sess,maxes:S.maxes,edt:EDT,csv}).replace(/</g,'\\u003c');
@@ -681,6 +690,7 @@ function planView(){return `<div class="top" style="margin-bottom:10px"><div sty
 function render(){const y=S.view;A.innerHTML=y==='log'?log():y==='read'?read():y==='maxes'?maxes():y==='plan'?planView():y==='accueil'?accueil():home();bindText();document.body.classList.toggle('wide',y==='plan');if(y==='plan'){const f=document.getElementById('planF');if(f)f.srcdoc=document.getElementById('planSrc').textContent.split('<\\/script').join('</'+'script')}}
 function bindText(){
  const xn=document.getElementById('xn');if(xn)xn.addEventListener('input',()=>{const e=PROG[S.day].ex[S.i];exState(e).note=xn.value;persist(key(S.week,S.day));refreshSave()});
+ const skn=document.getElementById('skn');if(skn)skn.addEventListener('input',()=>{const e=PROG[S.day].ex[S.i];exState(e).skipNote=skn.value;persist(key(S.week,S.day));refreshSave()});
  const ki=document.getElementById('kgi');if(ki){const upd=()=>{const e=PROG[S.day].ex[S.i],x=exState(e),t=ki.value.replace(',','.').trim(),v=parseFloat(t);x.kg=t===''||isNaN(v)?null:v;if(e.type==='emom')x.touched=1;const s=cur();if(s.status!=='done')s.status='open';persist(key(S.week,S.day));refreshSave()};ki.addEventListener('input',upd);ki.addEventListener('focus',()=>ki.select());ki.addEventListener('keydown',ev=>{if(ev.key==='Enter')ki.blur()})}
  A.querySelectorAll('input.kgr,input.rpt').forEach(inp=>{inp.addEventListener('focus',()=>inp.select());inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')inp.blur()});inp.addEventListener('input',()=>{const e=PROG[S.day].ex[S.i],x=exState(e);
   if(inp.dataset.k!=null){const j=+inp.dataset.k,t=inp.value.replace(',','.').trim(),v=parseFloat(t),nv=t===''||isNaN(v)?null:v;x.rows[j].kg=nv;
@@ -730,7 +740,8 @@ A.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)retu
  
  if(a==='close'){const s=cur();s.status='done';persist(key(S.week,S.day));S.view='read';S.editing=null;render();scrollTo(0,0);return}
  const e=PROG[S.day]&&PROG[S.day].ex[S.i];if(!e)return;const x=exState(e);
- if(a==='set'){const r=x.rows[+v];r.st=(r.st+1)%3;if(isCombo(e)&&r.parts&&r.st!==2){r.parts=planParts(e);r.reps=wk(e)[1]}if(r.st===1&&e.type!=='emom'&&e.type!=='time'){S.rest={t0:Date.now()};try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}}
+ if(a==='optdo')x.skip=false;else if(a==='skip')x.skip=true;else if(a==='unskip')x.skip=e.opt?false:undefined;
+ else if(a==='set'){const r=x.rows[+v];r.st=(r.st+1)%3;if(isCombo(e)&&r.parts&&r.st!==2){r.parts=planParts(e);r.reps=wk(e)[1]}if(r.st===1&&e.type!=='emom'&&e.type!=='time'){S.rest={t0:Date.now()};try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}}
  else if(a==='addset'){const l=x.rows[x.rows.length-1]||{kg:null,reps:1};x.rows.push({kg:l.kg,reps:isCombo(e)?wk(e)[1]:l.reps,st:0,eff:null})}
  else if(a==='rmset'){if(x.rows.length>nSets(e))x.rows.pop()}
  else if(a==='part'){const[j,m]=v.split(':').map(Number),r=x.rows[j],pp=planParts(e),pr=parts(e,r);pr[m]=pr[m]===0?pp[m]:pr[m]-1;r.reps=pr.join('+');const miss=pr.some((q,i)=>q<pp[i]);if(miss)r.st=2;else if(r.st===2)r.st=0}
