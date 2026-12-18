@@ -176,6 +176,9 @@ input.num{width:100%;min-height:50px;border-radius:14px;border:0;background:var(
 .tour{font-size:12px;font-weight:600;color:var(--mut);padding:10px 14px 4px;letter-spacing:.02em}.rows .tour:first-child{padding-top:6px}
 .srow .sn{font-weight:700}
 .ssg{position:relative;margin:2px 0;padding-left:14px}.ssg::before{content:'';position:absolute;left:2px;top:30px;bottom:14px;width:6px;border:2px solid var(--mut);border-right:0;border-radius:6px 0 0 6px;opacity:.55}.ssgl{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.04em;padding:10px 0 0}
+.ef input::placeholder{font-style:italic;font-size:12px;font-weight:500;color:var(--mut);opacity:.75}
+.ef input:placeholder-shown+i{visibility:hidden}
+.srow.erg{height:60px}
 .land{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 40px)}.lh{padding:28px 4px 18px}.lh h1{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:2px 0 0}
 .lt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px 48px 24px 22px;font:inherit;cursor:pointer}
 .lt .lk{font-size:26px;font-weight:700;letter-spacing:-.02em}.lt .ld{font-size:15px;font-weight:500}.lt .ln{font-size:14px;color:var(--mut)}.lt .lc{position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--mut)}.lt:active{opacity:.7}
@@ -621,7 +624,7 @@ const fmtDur=m=>{if(m==null||m==='')return'';m=+m;if(Number.isInteger(m))return 
 const durDigits=t=>{const d=String(t).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,4);return d.length>2?d.slice(0,-2)+':'+d.slice(-2):d};
 const parseDur=t=>{t=String(t).replace(',','.').trim();if(t==='')return null;if(t.includes(':')){const[a,b]=t.split(':');const v=(+a||0)+(+b||0)/60;return isNaN(v)?null:Math.round(v*100)/100}const v=parseFloat(t);return isNaN(v)?null:v};
 const ergTxt=r=>[r.kg!=null?fmtDur(r.kg)+(Number.isInteger(+r.kg)?' min':''):null,r.w!=null?r.w+' W':null,r.hr!=null?r.hr+' bpm':null].filter(Boolean).join(' · ')||'—';
-function ergRow(e,r,j){const f=(k,l,v,u,im)=>`<label class="ef"><small>${l}</small><span><input class="ergi" data-f="${k}" inputmode="${im}" enterkeyhint="done" value="${v??''}" placeholder="—" aria-label="${l}"><i>${u}</i></span></label>`;
+function ergRow(e,r,j){const f=(k,l,v,u,im)=>`<label class="ef"><span><input class="ergi" data-f="${k}" inputmode="${im}" enterkeyhint="done" value="${v??''}" placeholder="${k==='kg'?'min:s':u}" aria-label="${l}"><i>${u}</i></span></label>`;
  return `<div class="srow erg ${r.st===1?'ok':r.st===2?'ko':'cur'}">${f('kg','Durée',fmtDur(r.kg),'min','numeric')}${f('w','Puiss. moy',r.w,'W','numeric')}${f('hr','FC moy',r.hr,'bpm','numeric')}
  <button class="eff ${r.eff==null?'nil':''}" data-a="eff" data-v="${j}" aria-label="RPE"><small>RPE</small><b>${rpeT(r.eff)}</b></button><button class="dot s${r.st}" data-a="set" data-v="${j}" aria-label="Valider">${r.st===1?'✓':r.st===2?'✗':''}</button></div>`}
 function ssPage(a0,b0,head,last){const p=PROG[S.day],es=p.ex.slice(a0,b0+1),xs=es.map(exState),tg=es.map((e,k)=>String.fromCharCode(65+k));
